@@ -1,0 +1,53 @@
+name: Dungeons
+version: ${project.version}
+main: club.akipvp.dungeons.DungeonsPlugin
+api-version: '26.2'
+author: SanLuck
+description: Dungeons con expediciones para AkiPvP
+softdepend: [MythicMobs]
+
+commands:
+  dungeons:
+    description: Dungeons y expediciones
+    usage: /dungeons <start|accept|cancel|info|continue>
+    aliases: [dg]
+
+  dstart:
+    description: Comenzar una expedición
+    usage: /dstart
+    permission: dungeons.play
+  dinfo:
+    description: Ver tu expedición
+    usage: /dinfo
+    permission: dungeons.play
+  dguide:
+    description: Guía de la dungeon
+    usage: /dguide [dungeon]
+    permission: dungeons.play
+  dparty:
+    description: Grupos de Dungeons
+    usage: /dparty <create|invite|accept|deny|leave|info>
+    permission: dungeons.play
+  dkey:
+    description: Dar llaves (admin)
+    usage: /dkey <llave|all> [jugador]
+    permission: dungeons.admin
+  dadmin:
+    description: Abrir el panel de administración
+    usage: /dadmin
+    permission: dungeons.admin
+  dwand:
+    description: Varita de zonas
+    usage: /dwand
+    permission: dungeons.admin
+
+permissions:
+  dungeons.play:
+    description: Iniciar y gestionar tu propia expedicion
+    default: true
+  dungeons.bypass:
+    description: Entrar a las salas de boss sin llaves
+    default: op
+  dungeons.admin:
+    description: Administrar el sistema de Dungeons
+    default: op

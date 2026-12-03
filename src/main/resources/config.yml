@@ -1,0 +1,81 @@
+# ============================================================
+# DUNGEONS - CONFIG GENERAL
+# ============================================================
+prefix: "&8[&bDungeons&8] "
+
+expedition:
+  # Inventarios separados: al empezar se guarda tu inventario normal y se te devuelve al terminar.
+  separate-inventories: true
+
+  # Condiciones que el jugador debe aceptar con /dungeons accept
+  conditions:
+    - "Todas las expediciones comienzan en la Dungeon 1."
+    - "Las Dungeons deben completarse en orden."
+    - "La expedición se mantiene mientras permanezcas en Dungeons."
+    - "Morir dentro de Dungeons termina la expedición."
+    - "Salir de Dungeons termina la expedición."
+    - "Los objetos de misión pertenecen a la expedición actual."
+    - "La expedición es cooperativa, pero cada jugador tiene su propio progreso."
+    - "Para recibir una recompensa de ascensión debes hacer al menos 1 punto de daño real al boss."
+    - "Los teletransportes externos hacia jugadores dentro de Dungeons estarán restringidos."
+    - "Tu inventario normal se guarda al empezar y se te devuelve al terminar; dentro usas el kit de la dungeon."
+
+# ============================================================
+# BOSSES (MythicMobs)
+# ============================================================
+bosses:
+  # Alcance de los cooldowns de boss:
+  #   GLOBAL     = compartidos por todo el servidor (como tu Skript).
+  #   EXPEDITION = cada expedicion lleva su propio cooldown
+  #                (el dano no cuenta mientras el boss este en cooldown para ella).
+  cooldown-scope: GLOBAL
+
+  # Alcance de las ventanas de acceso (ej. Varyn -> Aurelius):
+  #   GLOBAL     = al morir el miniboss, la ventana se abre para todos.
+  #   EXPEDITION = solo para los jugadores que participaron en el miniboss
+  #                (el dano al boss siguiente no cuenta con la ventana cerrada).
+  window-scope: GLOBAL
+
+  # Solo con alcance GLOBAL: cancela el spawn del mob en MythicMobs
+  # mientras el boss este en cooldown.
+  block-spawn-on-cooldown: true
+
+  # Solo con alcance GLOBAL: cancela el spawn de un boss que requiere una
+  # ventana (requires-window) cuando esa ventana esta cerrada.
+  # Pon false si el boss ya aparece por otros medios y solo quieres la ventana como dato.
+  block-spawn-without-window: true
+
+  # Quien recibe los mensajes de muerte del boss: WORLD (jugadores del mundo
+  # de la dungeon), SERVER (todos) o NONE.
+  announce: WORLD
+
+# ============================================================
+# ZONAS DE MOBS (mobs pequeños que aparecen en las dungeons)
+# Se crean con /dungeons wand + /dungeons admin
+# ============================================================
+zones:
+  # Cada cuantos segundos se revisan las zonas (se aplica al recargar).
+  tick-seconds: 5
+  # Valores por defecto para las zonas nuevas (tambien editables en /dungeons admin).
+  default-max-alive: 6
+  default-spawn-amount: 2
+  default-interval-seconds: 15
+  default-activation-radius: 40.0
+
+# ============================================================
+# GRUPOS (parties) por invitacion: /dungeons party ...
+# ============================================================
+parties:
+  max-size: 5
+  invite-expire-seconds: 60
+
+# ============================================================
+# SALAS DE BOSS (llaves por grupo). Se crean con la varita + /dungeons admin
+# Placeholders: {need} {have} {room}
+# ============================================================
+rooms:
+  messages:
+    missing-keys: "&cNecesitas &f{need} llaves &cpara entrar. Tu grupo tiene &f{have}&c."
+    occupied: "&cLa sala está ocupada por otro grupo."
+    no-expedition: "&cNecesitas una expedición activa en esta Dungeon para entrar."
+    opened: "&6Vuestro grupo ha abierto la sala &f{room}&6."

@@ -1,0 +1,126 @@
+# ============================================================
+# DUNGEON 1 - AETHERIA (La Academia)
+# Todo el contenido de la dungeon vive aqui. El motor es generico.
+# ============================================================
+
+id: aetheria
+number: 1
+display-name: "&bAetheria &7- La Academia"
+world: dungeon
+
+# Donde aparece el jugador al empezar / continuar
+entry: library
+
+# Puntos de referencia (nombre -> coordenadas)
+locations:
+  library: {x: -247.700, y: -3.8125, z: 465.490}
+  seals: {x: -211.197, y: 2.86727, z: 355.125}
+  central: {x: -116.594, y: -16.0, z: 465.292}
+  corridor: {x: -45.706, y: 1.0625, z: 465.411}
+  varyn: {x: 29.398, y: 1.0, z: 465.418}
+  aurelius: {x: -116.616, y: -6.0, z: 616.878}
+
+# Puzzles individuales (cada jugador lleva su propio progreso)
+puzzles:
+  # reward-item: llave que recibe quien completa el puzzle (quitalo si las llaves salen de otro sitio)
+  fire_seal:
+    display-name: "Sello del Fuego"
+    reward-item: key_fire
+  water_seal:
+    display-name: "Sello del Agua"
+    reward-item: key_water
+  life_seal:
+    display-name: "Sello de la Vida"
+    reward-item: key_life
+
+# Puertas/condiciones de acceso
+gates:
+  central_circle:
+    location: central
+    radius: 25   # jugadores a menos de 25 bloques cuentan como "presentes"
+    # Cooperacion: entre los jugadores presentes deben sumar estos puzzles
+    group-requires-puzzles: [fire_seal, water_seal, life_seal]
+
+# Objetos de mision (ligados a dueño + expedicion + dungeon)
+quest-items:
+  # Llaves de la sala del boss (ids que empiezan por "key" se añaden solos a las salas nuevas)
+  key_fire:
+    display-name: "&cLlave del Fuego"
+    material: TRIPWIRE_HOOK
+    lore:
+      - "&7Una de las tres llaves de la sala de Aurelius."
+  key_water:
+    display-name: "&9Llave del Agua"
+    material: TRIPWIRE_HOOK
+    lore:
+      - "&7Una de las tres llaves de la sala de Aurelius."
+  key_life:
+    display-name: "&aLlave de la Vida"
+    material: TRIPWIRE_HOOK
+    lore:
+      - "&7Una de las tres llaves de la sala de Aurelius."
+  core_fragment:
+    display-name: "&dFragmento del Núcleo"
+    material: AMETHYST_SHARD
+    lore:
+      - "&7Un fragmento del núcleo de Aetheria."
+      - "&7Entrégalo al Profesor Exiliado."
+
+# MiniBoss y Boss (mythic-mob = ID del mob en MythicMobs; ajusta a los tuyos)
+bosses:
+  varyn:
+    type: MINIBOSS
+    display-name: "&5Varyn, Guardián del Umbral"
+    mythic-mob: varyn
+    # Placeholders: {boss} {minutes} {seconds} {players}
+    death-messages:
+      - "&5El Guardián del Umbral ha caído."
+      - "&7El acceso al Rector Aurelius permanece abierto durante &f{minutes} minutos&7."
+      - "&7Mensaje de Varyn: &fPor fin... Ya no tengo que protegerlo. Pero vosotros... no sabéis qué hay detrás."
+    location: varyn
+    cooldown-seconds: 300
+    opens-window:
+      id: aurelius_access
+      seconds: 300
+  aurelius:
+    type: BOSS
+    display-name: "&6Rector Aurelius"
+    mythic-mob: aurelius
+    death-messages:
+      - "&5El Rector Aurelius ha sido derrotado."
+      - "&7Mensaje de Aurelius: &fNo... Después de todo este tiempo... ¿qué he hecho?"
+    location: aurelius
+    cooldown-seconds: 420
+    requires-window: aurelius_access
+    min-damage: 1
+    reward-item: core_fragment
+    # Comandos extra de recompensa (consola). Placeholders: {player} {expedition} {dungeon}
+    # reward-commands:
+    #   - "eco give {player} 500"
+
+# NPC de progresion
+npc:
+  id: profesor_exiliado
+  display-name: "&6Profesor Exiliado"
+  unlocks-dungeon: 2
+  # Condiciones para avanzar de Dungeon
+  requires:
+    items: [core_fragment]       # objetos de mision que debe entregar (se consumen)
+    bosses-defeated: []          # bosses que debe haber derrotado (ej. [aurelius])
+    puzzles: []                  # puzzles que debe haber completado
+  # Mensajes. Placeholders: {npc} {items} {bosses} {puzzles} {dungeon} {dungeon-name}
+  messages:
+    not-in-dungeon:
+      - "&cNo tienes una expedición activa en esta Dungeon."
+    missing-items:
+      - "&6{npc}&7: &fAún no has traído lo que necesito. Te falta: &f{items}"
+    missing-bosses:
+      - "&6{npc}&7: &fAún debes derrotar a: &f{bosses}"
+    missing-puzzles:
+      - "&6{npc}&7: &fAún debes completar: &f{puzzles}"
+    no-next-dungeon:
+      - "&6{npc}&7: &fPor ahora no hay más que enseñarte."
+    success:
+      - "&6{npc}&7: &fSabía que lo conseguirías."
+      - "&a¡Dungeon completada!"
+      - "&7Ahora estás en: &bDungeon {dungeon} &8- {dungeon-name}"
